@@ -1,0 +1,75 @@
+[project]
+name = "biof-research-os"
+version = "0.1.0"
+description = "Production-grade biomedical research AI agent with multi-source RAG"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+  { name = "Arnav Purushotam" }
+]
+dependencies = [
+  "fastapi>=0.116.1",
+  "uvicorn[standard]>=0.35.0",
+  "pydantic>=2.11.7",
+  "pydantic-settings>=2.10.1",
+  "sqlalchemy>=2.0.43",
+  "alembic>=1.16.4",
+  "psycopg[binary]>=3.2.9",
+  "pgvector>=0.4.1",
+  "redis>=6.4.0",
+  "celery>=5.5.3",
+  "qdrant-client>=1.15.1",
+  "neo4j>=5.28.2",
+  "pydantic-ai>=1.0.18",
+  "llama-index>=0.14.2",
+  "httpx>=0.28.1",
+  "orjson>=3.11.3",
+  "python-multipart>=0.0.20",
+  "pypdf>=6.0.0",
+  "python-docx>=1.2.0",
+  "beautifulsoup4>=4.13.4",
+  "pandas>=2.3.2",
+  "numpy>=2.3.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4.2",
+  "pytest-asyncio>=1.2.0",
+  "pytest-cov>=7.0.0",
+  "httpx>=0.28.1",
+  "faker>=37.6.0",
+  "ruff>=0.13.1",
+  "mypy>=1.18.2",
+  "types-python-dateutil>=2.9.0.20250822",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [
+  "apps/api/src",
+  "apps/worker/src",
+  "packages/agent/src",
+  "packages/connectors/src",
+  "packages/evals/src",
+]
+asyncio_mode = "auto"
+testpaths = [
+  "apps/api/tests",
+  "apps/worker/tests",
+  "packages/evals/tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "Q"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
