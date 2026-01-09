@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from biof_api.api.router import api_router
 from biof_api.core.config import get_settings
+from biof_api.db.init_db import initialize_database
 
 
 def create_app() -> FastAPI:
@@ -21,6 +22,10 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @app.on_event("startup")
+    def _startup() -> None:
+        initialize_database()
 
     app.include_router(api_router)
 

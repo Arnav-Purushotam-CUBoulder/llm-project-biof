@@ -15,10 +15,7 @@ class Settings(BaseSettings):
     app_port: int = Field(default=8000, alias="APP_PORT")
     frontend_url: AnyHttpUrl | str = Field(default="http://localhost:3000", alias="FRONTEND_URL")
 
-    database_url: str = Field(
-        default="postgresql+psycopg://biof:biof@localhost:5432/biof",
-        alias="DATABASE_URL",
-    )
+    database_url: str = Field(default="sqlite+pysqlite:///./biof.db", alias="DATABASE_URL")
     redis_url: str = Field(default="redis://localhost:6379/0", alias="REDIS_URL")
 
     qdrant_url: str = Field(default="http://localhost:6333", alias="QDRANT_URL")
