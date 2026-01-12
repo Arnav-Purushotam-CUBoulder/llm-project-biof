@@ -7,15 +7,36 @@ from biof_connectors.loaders.web_loader import load_web_payload
 from biof_connectors.repository import IngestionRepository
 
 from biof_api.schemas.sources import IngestFileRequest, IngestWebRequest, SourceResponse
+from biof_api.services.vector_index import get_vector_index
 
 
 class SourceService:
     def __init__(self, db: Session):
         self.repo = IngestionRepository(db)
+        self.vector_index = get_vector_index()
+
+    def _index_document(self, doc_id: str) -> None:
+        docs = self.repo.list_sources(limit=200)
+        selected = next((doc for doc in docs if doc.id == doc_id), None)
+        if selected is None:
+            return
+
+        rows = [
+            {
+                "chunk_id": chunk.id,
+                "document_id": selected.id,
+                "text": chunk.chunk_text,
+                "embedding": chunk.embedding,
+                "metadata": selected.metadata_json or {},
+            }
+            for chunk in selected.chunks
+        ]
+        self.vector_index.upsert(rows)
 
     def ingest_file(self, request: IngestFileRequest) -> SourceResponse:
         payload = load_file_payload(path_str=request.path, title=request.title, metadata=request.metadata)
         doc = self.repo.save_source(payload)
+        self._index_document(doc_id=doc.id)
         return SourceResponse(
             id=doc.id,
             title=doc.title,
@@ -28,6 +49,7 @@ class SourceService:
     def ingest_web(self, request: IngestWebRequest) -> SourceResponse:
         payload = load_web_payload(url=request.url, title=request.title, metadata=request.metadata)
         doc = self.repo.save_source(payload)
+        self._index_document(doc_id=doc.id)
         return SourceResponse(
             id=doc.id,
             title=doc.title,
