@@ -7,6 +7,7 @@ from biof_connectors.loaders.web_loader import load_web_payload
 from biof_connectors.repository import IngestionRepository
 
 from biof_api.schemas.sources import IngestFileRequest, IngestWebRequest, SourceResponse
+from biof_api.services.graph_index import get_graph_store
 from biof_api.services.vector_index import get_vector_index
 
 
@@ -14,6 +15,7 @@ class SourceService:
     def __init__(self, db: Session):
         self.repo = IngestionRepository(db)
         self.vector_index = get_vector_index()
+        self.graph_store = get_graph_store()
 
     def _index_document(self, doc_id: str) -> None:
         docs = self.repo.list_sources(limit=200)
@@ -32,6 +34,12 @@ class SourceService:
             for chunk in selected.chunks
         ]
         self.vector_index.upsert(rows)
+        self.graph_store.upsert_document(
+            document_id=selected.id,
+            title=selected.title,
+            metadata=selected.metadata_json or {},
+            content=selected.content_text,
+        )
 
     def ingest_file(self, request: IngestFileRequest) -> SourceResponse:
         payload = load_file_payload(path_str=request.path, title=request.title, metadata=request.metadata)
