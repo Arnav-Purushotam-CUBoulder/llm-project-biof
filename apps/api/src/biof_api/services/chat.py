@@ -28,6 +28,7 @@ class ChatService:
         final_chunk = {
             "type": "final",
             "session_id": response.session_id,
+            "answer": response.answer,
             "route": response.route.value,
             "confidence": response.confidence,
             "latency_ms": response.latency_ms,

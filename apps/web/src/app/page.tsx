@@ -1,32 +1,52 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+
+import { AppHeader } from "@/components/AppHeader";
+import { InsightsPanel } from "@/components/InsightsPanel";
+import { QueryWorkbench } from "@/components/QueryWorkbench";
+import { SourceManager } from "@/components/SourceManager";
+import { TokenGate } from "@/components/TokenGate";
+import { healthCheck } from "@/lib/api";
+
 export default function HomePage() {
+  const [token, setToken] = useState("dev-token");
+  const [online, setOnline] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  const checkApi = useCallback(async () => {
+    const up = await healthCheck().catch(() => false);
+    setOnline(up);
+  }, []);
+
+  useEffect(() => {
+    void checkApi();
+  }, [checkApi]);
+
   return (
-    <main className="page-shell">
-      <section className="panel rise-in" style={{ padding: "2rem" }}>
-        <p
-          style={{
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            fontSize: "0.75rem",
-            color: "var(--accent)"
-          }}
-        >
-          BioF Research OS
-        </p>
-        <h1
-          style={{
-            margin: "0.6rem 0 0",
-            fontFamily: "var(--font-display)",
-            fontSize: "clamp(1.7rem, 4vw, 3.2rem)",
-            lineHeight: 1.08
-          }}
-        >
-          Evidence-first AI workflow for biomedical teams
-        </h1>
-        <p style={{ marginTop: "1rem", maxWidth: 660, color: "var(--text-muted)", lineHeight: 1.65 }}>
-          Full query workspace, citation-backed answers, hybrid retrieval, and graph reasoning in a
-          recruiter-grade product shell.
-        </p>
+    <main className="page-shell" style={{ display: "grid", gap: "1rem" }}>
+      <AppHeader online={online} />
+      <TokenGate onToken={setToken} />
+
+      <section className="layout-grid"
+        style={{
+          display: "grid",
+          gap: "1rem",
+          gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr)",
+          alignItems: "start"
+        }}
+      >
+        <div style={{ display: "grid", gap: "1rem" }}>
+          <QueryWorkbench token={token} onSessionCreated={() => setRefreshKey((value) => value + 1)} />
+          <SourceManager token={token} />
+        </div>
+
+        <InsightsPanel token={token} refreshKey={refreshKey} />
       </section>
+
+      <footer style={{ fontSize: "0.8rem", color: "var(--text-muted)", padding: "0 0.2rem" }}>
+        Local-first demo mode enabled. Configure `NEXT_PUBLIC_API_BASE_URL` to target deployed backend APIs.
+      </footer>
     </main>
   );
 }
