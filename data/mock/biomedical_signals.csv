@@ -1,0 +1,4 @@
+study_id,disease,pathway,drug,signal_score
+BIOF-001,glioblastoma,interferon,temozolomide,0.82
+BIOF-002,melanoma,jak-stat,nivolumab,0.74
+BIOF-003,breast cancer,pi3k,alpelisib,0.68
