@@ -1,8 +1,7 @@
-from fastapi import APIRouter, Depends
-
 from biof_api.api.deps import require_api_token
 from biof_api.schemas.graph import GraphQueryRequest, GraphQueryResponse
 from biof_api.services.graph import GraphService
+from fastapi import APIRouter, Depends
 
 router = APIRouter(prefix="/graph", tags=["graph"])
 

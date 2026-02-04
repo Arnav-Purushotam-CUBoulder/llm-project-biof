@@ -3,8 +3,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from time import perf_counter
 
-from sqlalchemy.orm import Session
-
 from biof_api.db.models import QueryLog, ResearchSession
 from biof_api.schemas.chat import (
     AgentRoute,
@@ -16,6 +14,7 @@ from biof_api.schemas.graph import GraphQueryRequest
 from biof_api.schemas.retrieval import RetrievalQueryRequest
 from biof_api.services.graph import GraphService
 from biof_api.services.retrieval import RetrievalService
+from sqlalchemy.orm import Session
 
 
 @dataclass(slots=True)
@@ -37,11 +36,20 @@ class AgentOrchestrator:
             return explicit_mode
 
         lowered = question.lower()
-        if any(token in lowered for token in ["relationship", "pathway", "interacts", "network"]):
+        graph_terms = ["relationship", "pathway", "interacts", "network"]
+        analytics_terms = ["trend", "average", "count", "how many", "distribution"]
+        blended_terms = ["compare", "evidence", "source", "paper"]
+
+        has_graph = any(token in lowered for token in graph_terms)
+        has_blended = any(token in lowered for token in blended_terms)
+
+        if has_graph and has_blended:
+            return AgentRoute.BLENDED
+        if has_graph:
             return AgentRoute.GRAPH
-        if any(token in lowered for token in ["trend", "average", "count", "how many", "distribution"]):
+        if any(token in lowered for token in analytics_terms):
             return AgentRoute.ANALYTICS
-        if any(token in lowered for token in ["compare", "evidence", "source", "paper"]):
+        if has_blended:
             return AgentRoute.BLENDED
         return AgentRoute.RETRIEVAL
 

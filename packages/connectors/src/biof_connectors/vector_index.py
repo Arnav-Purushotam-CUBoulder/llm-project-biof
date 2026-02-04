@@ -34,7 +34,7 @@ class InMemoryVectorIndex:
             score = cosine_similarity(query_embedding, row["embedding"])
             scored.append((score, row))
 
-        scored.sort(key=lambda x: x[0], reverse=True)
+        scored.sort(key=lambda item: item[0], reverse=True)
         return [
             RetrievedChunk(
                 chunk_id=item["chunk_id"],
@@ -66,7 +66,7 @@ class QdrantHybridIndex:
         self.client: QdrantClient | None = None
 
         try:
-            self.client = QdrantClient(url=url, timeout=2.0)
+            self.client = QdrantClient(url=url, timeout=2)
             self._ensure_collection()
         except Exception:
             self.client = None
@@ -74,7 +74,7 @@ class QdrantHybridIndex:
     def _ensure_collection(self) -> None:
         assert self.client is not None
         collections = self.client.get_collections().collections
-        if any(c.name == self.collection for c in collections):
+        if any(collection.name == self.collection for collection in collections):
             return
 
         self.client.create_collection(
@@ -109,18 +109,19 @@ class QdrantHybridIndex:
             return self.fallback.search(query, limit)
 
         try:
-            points = self.client.search(
+            result = self.client.query_points(
                 collection_name=self.collection,
-                query_vector=query_embedding,
+                query=query_embedding,
                 limit=limit,
             )
+            points = getattr(result, "points", [])
             return [
                 RetrievedChunk(
                     chunk_id=str(point.id),
-                    document_id=str(point.payload.get("document_id")),
-                    text=str(point.payload.get("text", "")),
-                    score=float(point.score),
-                    metadata=dict(point.payload.get("metadata", {})),
+                    document_id=str((point.payload or {}).get("document_id", "")),
+                    text=str((point.payload or {}).get("text", "")),
+                    score=float(point.score or 0.0),
+                    metadata=dict((point.payload or {}).get("metadata", {})),
                 )
                 for point in points
             ]

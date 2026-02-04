@@ -1,6 +1,5 @@
-from fastapi import APIRouter
-
 from biof_api.api.routes import auth, chat, graph, health, metrics, retrieval, sources
+from fastapi import APIRouter
 
 api_router = APIRouter(prefix="/api/v1")
 api_router.include_router(health.router)

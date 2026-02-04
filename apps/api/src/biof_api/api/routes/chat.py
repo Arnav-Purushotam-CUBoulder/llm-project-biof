@@ -1,11 +1,10 @@
-from fastapi import APIRouter, Depends
-from fastapi.responses import StreamingResponse
-from sqlalchemy.orm import Session
-
 from biof_api.api.deps import require_api_token
 from biof_api.db.session import get_db
 from biof_api.schemas.chat import ChatQueryRequest, ChatResponse, SessionListResponse
 from biof_api.services.chat import ChatService
+from fastapi import APIRouter, Depends
+from fastapi.responses import StreamingResponse
+from sqlalchemy.orm import Session
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 

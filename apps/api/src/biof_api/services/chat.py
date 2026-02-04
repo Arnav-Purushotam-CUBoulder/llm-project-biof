@@ -3,11 +3,15 @@ from __future__ import annotations
 import json
 from collections.abc import Iterator
 
-from sqlalchemy.orm import Session
-
 from biof_agent.orchestrator import AgentOrchestrator
 from biof_api.db.models import ResearchSession
-from biof_api.schemas.chat import ChatQueryRequest, ChatResponse, SessionListResponse, SessionSummary
+from biof_api.schemas.chat import (
+    ChatQueryRequest,
+    ChatResponse,
+    SessionListResponse,
+    SessionSummary,
+)
+from sqlalchemy.orm import Session
 
 
 class ChatService:

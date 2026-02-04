@@ -4,7 +4,6 @@ from pathlib import Path
 
 from biof_connectors.documents import SourcePayload
 
-
 SUPPORTED_EXTENSIONS = {".txt", ".md", ".csv", ".pdf", ".docx"}
 
 

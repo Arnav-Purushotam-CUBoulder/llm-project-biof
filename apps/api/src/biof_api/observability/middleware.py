@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Awaitable, Callable
 from time import perf_counter
 from uuid import uuid4
 
 from fastapi import Request
 from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.responses import Response
 
 from biof_api.observability.metrics import REQUEST_COUNT, REQUEST_LATENCY
 
@@ -13,7 +15,11 @@ logger = logging.getLogger("biof.request")
 
 
 class RequestMetricsMiddleware(BaseHTTPMiddleware):
-    async def dispatch(self, request: Request, call_next):  # type: ignore[override]
+    async def dispatch(
+        self,
+        request: Request,
+        call_next: Callable[[Request], Awaitable[Response]],
+    ) -> Response:
         request_id = str(uuid4())
         start = perf_counter()
 

@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import httpx
-from bs4 import BeautifulSoup
-
 from biof_connectors.documents import SourcePayload
+from bs4 import BeautifulSoup
 
 
 def load_web_payload(url: str, title: str | None = None, metadata: dict | None = None) -> SourcePayload:

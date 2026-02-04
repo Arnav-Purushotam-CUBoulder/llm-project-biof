@@ -1,6 +1,5 @@
-from fastapi import APIRouter, Response
-
 from biof_api.observability.metrics import metrics_payload
+from fastapi import APIRouter, Response
 
 router = APIRouter(prefix="/metrics", tags=["metrics"])
 

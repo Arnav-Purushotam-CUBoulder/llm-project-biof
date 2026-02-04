@@ -1,7 +1,6 @@
+from biof_api.core.config import Settings
 from fastapi import HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-
-from biof_api.core.config import Settings
 
 bearer_scheme = HTTPBearer(auto_error=False)
 

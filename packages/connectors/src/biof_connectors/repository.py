@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+from biof_api.db.models import DocumentChunk, SourceDocument
 from sqlalchemy.orm import Session
 
-from biof_api.db.models import DocumentChunk, SourceDocument
 from biof_connectors.chunking import chunk_text
 from biof_connectors.documents import SourcePayload
 

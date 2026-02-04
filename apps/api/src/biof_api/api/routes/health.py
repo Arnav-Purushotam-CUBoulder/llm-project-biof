@@ -1,8 +1,7 @@
-from fastapi import APIRouter, Depends
-
 from biof_api.api.deps import get_app_settings
 from biof_api.core.config import Settings
 from biof_api.schemas.common import HealthResponse
+from fastapi import APIRouter, Depends
 
 router = APIRouter(prefix="/health", tags=["health"])
 

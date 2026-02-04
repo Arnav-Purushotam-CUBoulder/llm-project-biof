@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
 
-class AgentRoute(str, Enum):
+class AgentRoute(StrEnum):
     AUTO = "auto"
     RETRIEVAL = "retrieval"
     GRAPH = "graph"

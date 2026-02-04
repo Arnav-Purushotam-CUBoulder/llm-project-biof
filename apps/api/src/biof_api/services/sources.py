@@ -1,14 +1,12 @@
 from __future__ import annotations
 
-from sqlalchemy.orm import Session
-
-from biof_connectors.loaders.file_loader import load_file_payload
-from biof_connectors.loaders.web_loader import load_web_payload
-from biof_connectors.repository import IngestionRepository
-
 from biof_api.schemas.sources import IngestFileRequest, IngestWebRequest, SourceResponse
 from biof_api.services.graph_index import get_graph_store
 from biof_api.services.vector_index import get_vector_index
+from biof_connectors.loaders.file_loader import load_file_payload
+from biof_connectors.loaders.web_loader import load_web_payload
+from biof_connectors.repository import IngestionRepository
+from sqlalchemy.orm import Session
 
 
 class SourceService:

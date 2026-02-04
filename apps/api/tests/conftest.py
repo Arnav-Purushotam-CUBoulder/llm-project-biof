@@ -1,5 +1,4 @@
 import pytest
-
 from biof_api.db.base import Base
 from biof_api.db.session import engine
 

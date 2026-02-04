@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-from sqlalchemy.orm import Session
-
 from biof_agent.retrieval import HybridRetriever
 from biof_api.schemas.retrieval import RetrievalQueryRequest, RetrievalResponse, RetrievalResult
 from biof_api.services.vector_index import get_vector_index
+from sqlalchemy.orm import Session
 
 
 class RetrievalService:

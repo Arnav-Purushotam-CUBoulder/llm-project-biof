@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 
 from neo4j import GraphDatabase
 
@@ -28,7 +28,7 @@ class InMemoryGraphStore:
                     "relation": relation[0],
                     "target": relation[1],
                     "metadata": metadata,
-                    "created_at": datetime.utcnow().isoformat(),
+                    "created_at": datetime.now(UTC).isoformat(),
                 }
             )
 
@@ -84,13 +84,18 @@ class Neo4jGraphStore:
             self.driver = None
 
     def upsert_document(self, document_id: str, title: str, metadata: dict, content: str) -> None:
-        self.fallback.upsert_document(document_id=document_id, title=title, metadata=metadata, content=content)
+        self.fallback.upsert_document(
+            document_id=document_id,
+            title=title,
+            metadata=metadata,
+            content=content,
+        )
 
         if self.driver is None:
             return
 
         relations = extract_relations(content)
-        query = """
+        statement = """
         MERGE (d:Document {id: $document_id})
         SET d.title = $title, d.metadata = $metadata
         WITH d
@@ -103,7 +108,7 @@ class Neo4jGraphStore:
         payload = [{"kind": relation, "target": target} for relation, target in relations]
         with self.driver.session() as session:
             session.run(
-                query,
+                statement,
                 document_id=document_id,
                 title=title,
                 metadata=metadata,
@@ -114,14 +119,14 @@ class Neo4jGraphStore:
         if self.driver is None:
             return self.fallback.query(query=query, limit=limit)
 
-        cypher = """
+        statement = """
         MATCH (d:Document)-[:MENTIONS]->(e:Entity)
-        WHERE toLower(e.name) CONTAINS toLower($query)
+        WHERE toLower(e.name) CONTAINS toLower($entity_query)
         RETURN d.id AS document_id, d.title AS title, e.kind AS relation, e.name AS target
         LIMIT $limit
         """
         with self.driver.session() as session:
-            records = session.run(cypher, query=query, limit=limit).data()
+            records = session.run(statement, entity_query=query, limit=limit).data()
 
         if not records:
             return self.fallback.query(query=query, limit=limit)

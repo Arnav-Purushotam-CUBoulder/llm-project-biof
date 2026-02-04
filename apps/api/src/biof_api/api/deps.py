@@ -1,8 +1,7 @@
-from fastapi import Depends
-from fastapi.security import HTTPAuthorizationCredentials
-
 from biof_api.core.config import Settings, get_settings
 from biof_api.core.security import bearer_scheme, validate_bearer_token
+from fastapi import Depends
+from fastapi.security import HTTPAuthorizationCredentials
 
 
 def get_app_settings() -> Settings:
