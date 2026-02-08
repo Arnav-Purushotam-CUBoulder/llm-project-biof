@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { AppHeader } from "@/components/AppHeader";
+import { BenchmarkScoreboard } from "@/components/BenchmarkScoreboard";
+import { BriefStudio } from "@/components/BriefStudio";
 import { InsightsPanel } from "@/components/InsightsPanel";
 import { QueryWorkbench } from "@/components/QueryWorkbench";
 import { SourceManager } from "@/components/SourceManager";
@@ -28,20 +30,28 @@ export default function HomePage() {
       <AppHeader online={online} />
       <TokenGate onToken={setToken} />
 
-      <section className="layout-grid"
+      <section
+        className="layout-grid"
         style={{
           display: "grid",
           gap: "1rem",
           gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr)",
-          alignItems: "start"
+          alignItems: "start",
         }}
       >
         <div style={{ display: "grid", gap: "1rem" }}>
-          <QueryWorkbench token={token} onSessionCreated={() => setRefreshKey((value) => value + 1)} />
+          <QueryWorkbench
+            token={token}
+            onSessionCreated={() => setRefreshKey((value) => value + 1)}
+          />
           <SourceManager token={token} />
+          <BriefStudio token={token} />
         </div>
 
-        <InsightsPanel token={token} refreshKey={refreshKey} />
+        <div style={{ display: "grid", gap: "1rem" }}>
+          <InsightsPanel token={token} refreshKey={refreshKey} />
+          <BenchmarkScoreboard token={token} refreshKey={refreshKey} />
+        </div>
       </section>
 
       <footer style={{ fontSize: "0.8rem", color: "var(--text-muted)", padding: "0 0.2rem" }}>

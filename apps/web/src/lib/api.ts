@@ -1,11 +1,19 @@
-import type { AgentRoute, ChatResponse, GraphHit, SessionItem, SourceItem } from "./types";
+import type {
+  AgentRoute,
+  BenchmarkSummary,
+  ChatResponse,
+  GraphHit,
+  ResearchBrief,
+  SessionItem,
+  SourceItem,
+} from "./types";
 
 const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000/api/v1";
 
 function authHeaders(token: string): Record<string, string> {
   return {
     Authorization: `Bearer ${token}`,
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
   };
 }
 
@@ -16,7 +24,7 @@ export async function healthCheck(): Promise<boolean> {
 
 export async function listSources(token: string): Promise<SourceItem[]> {
   const response = await fetch(`${baseUrl}/sources`, {
-    headers: authHeaders(token)
+    headers: authHeaders(token),
   });
 
   if (!response.ok) {
@@ -36,7 +44,7 @@ export async function ingestFileSource(
   const response = await fetch(`${baseUrl}/sources/ingest/file`, {
     method: "POST",
     headers: authHeaders(token),
-    body: JSON.stringify({ path, title, metadata })
+    body: JSON.stringify({ path, title, metadata }),
   });
 
   if (!response.ok) {
@@ -51,7 +59,7 @@ export async function queryGraph(token: string, query: string): Promise<GraphHit
   const response = await fetch(`${baseUrl}/graph/query`, {
     method: "POST",
     headers: authHeaders(token),
-    body: JSON.stringify({ query, top_k: 8 })
+    body: JSON.stringify({ query, top_k: 8 }),
   });
 
   if (!response.ok) {
@@ -64,7 +72,7 @@ export async function queryGraph(token: string, query: string): Promise<GraphHit
 
 export async function listSessions(token: string): Promise<SessionItem[]> {
   const response = await fetch(`${baseUrl}/chat/sessions`, {
-    headers: authHeaders(token)
+    headers: authHeaders(token),
   });
 
   if (!response.ok) {
@@ -83,7 +91,7 @@ export async function queryChat(
   const response = await fetch(`${baseUrl}/chat/query`, {
     method: "POST",
     headers: authHeaders(token),
-    body: JSON.stringify({ question, mode })
+    body: JSON.stringify({ question, mode }),
   });
 
   if (!response.ok) {
@@ -92,6 +100,39 @@ export async function queryChat(
   }
 
   return (await response.json()) as ChatResponse;
+}
+
+export async function generateBrief(token: string, question: string): Promise<ResearchBrief> {
+  const response = await fetch(`${baseUrl}/brief/generate`, {
+    method: "POST",
+    headers: authHeaders(token),
+    body: JSON.stringify({ question, top_k: 6, include_graph: true }),
+  });
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(`Failed to generate brief: ${text}`);
+  }
+
+  return (await response.json()) as ResearchBrief;
+}
+
+export async function runBenchmark(
+  token: string,
+  passThreshold: number = 0.5
+): Promise<BenchmarkSummary> {
+  const response = await fetch(`${baseUrl}/evals/benchmark`, {
+    method: "POST",
+    headers: authHeaders(token),
+    body: JSON.stringify({ pass_threshold: passThreshold, recent_query_window: 50 }),
+  });
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(`Failed to run benchmark: ${text}`);
+  }
+
+  return (await response.json()) as BenchmarkSummary;
 }
 
 export async function streamChat(
@@ -111,7 +152,7 @@ export async function streamChat(
   const response = await fetch(`${baseUrl}/chat/stream`, {
     method: "POST",
     headers: authHeaders(token),
-    body: JSON.stringify({ question, mode })
+    body: JSON.stringify({ question, mode }),
   });
 
   if (!response.ok || !response.body) {
