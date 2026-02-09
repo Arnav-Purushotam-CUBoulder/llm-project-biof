@@ -1,10 +1,17 @@
 # BioF Research OS
 
-Production-grade full-stack AI research platform for biomedical teams. BioF turns natural-language questions into citation-backed answers across documents and databases using hybrid retrieval, graph reasoning, and an agentic backend.
+BioF is a production-style biomedical AI research platform that turns complex natural-language questions into **citation-backed answers**, **executive research briefs**, and **live benchmark scorecards**.
+
+## Recruiter fast-read
+
+- Built a full-stack AI system (FastAPI + Next.js) with hybrid RAG, graph reasoning, streaming responses, and benchmark-grade observability.
+- Added an **Executive Brief Studio** that transforms evidence into structured, exportable markdown reports for instant stakeholder updates.
+- Added a **Benchmark Scoreboard** with objective retrieval recall, faithfulness, citation-density, latency metrics, and auto-generated quality grade.
+- Productionized with CI, typed Python, integration tests, frontend tests, and GitHub Pages deployment for demo visibility.
 
 ## Why this project matters
 
-Researchers often spend 20-40 minutes stitching together evidence from papers, notes, and datasets. BioF reduces that workflow to a single query with traceable citations and confidence scoring.
+Researchers can spend 20-40 minutes collecting and organizing evidence for one high-complexity question. BioF compresses that workflow into a single interface with auditable evidence traces and reusable summaries.
 
 ## Screenshots
 
@@ -16,18 +23,18 @@ Researchers often spend 20-40 minutes stitching together evidence from papers, n
 
 ![BioF mobile workspace](docs/assets/app-home-mobile.png)
 
-## Core capabilities
+## Standout capabilities
 
 - Multi-source ingestion (`.txt`, `.md`, `.csv`, `.pdf`, `.docx`, web pages)
 - Hybrid retrieval (lexical + vector) over SQL chunks plus Qdrant sync
-- GraphRAG-style entity lookup with Neo4j + in-memory fallback
+- Graph evidence lookup with Neo4j + in-memory fallback
 - Tool-routed chat agent (`auto`, `retrieval`, `graph`, `analytics`, `blended`)
-- SSE streaming responses with final citation/confidence payload
+- SSE streaming responses with citation/confidence final payload
+- **Research Brief Studio**: executive summary + key findings + graph signals + markdown export
+- **Benchmark Scoreboard**: overall recall, pass rate, faithfulness, citation density, latency, grade
 - Session memory and query logging for auditability
 - Worker-based ingestion tasks (Celery + Redis)
 - Observability hooks: request IDs, Prometheus metrics, OpenTelemetry tracing
-- Evaluation package for retrieval recall + lightweight faithfulness metrics
-- Full frontend cockpit with source manager, chat, graph panel, and session timeline
 
 ## Tech stack
 
@@ -36,16 +43,16 @@ Researchers often spend 20-40 minutes stitching together evidence from papers, n
 - Python 3.14
 - FastAPI + Pydantic v2
 - SQLAlchemy + Alembic
-- PostgreSQL + `pgvector` (schema + migration support)
-- Qdrant (hybrid vector retrieval)
-- Neo4j (graph entity relations)
-- Redis + Celery workers
+- PostgreSQL + `pgvector`
+- Qdrant
+- Neo4j
+- Redis + Celery
 
-### AI + retrieval
+### AI and retrieval
 
 - Agent orchestrator with intent routing and tool composition
-- LlamaIndex and PydanticAI listed as optional AI extensions (`.[ai]`)
-- Retrieval/eval modules under `packages/agent` and `packages/evals`
+- Retrieval/eval modules in `packages/agent` and `packages/evals`
+- Optional AI extensions via `.[ai]` (`LlamaIndex`, `PydanticAI`)
 
 ### Frontend
 
@@ -65,6 +72,8 @@ graph LR
   Agent --> SQL[(PostgreSQL)]
   Agent --> VDB[(Qdrant)]
   Agent --> Graph[(Neo4j)]
+  API --> Brief[Research Brief API]
+  API --> Eval[Benchmark API]
   API --> Redis[(Redis)]
   Redis --> Worker[Celery Worker]
 ```
@@ -117,9 +126,7 @@ npm install
 npm run dev
 ```
 
-### 5. API auth
-
-Default token for local development:
+### 5. Local API auth
 
 ```text
 Bearer dev-token
@@ -136,10 +143,12 @@ Bearer dev-token
 - `POST /api/v1/chat/query`
 - `POST /api/v1/chat/stream` (SSE)
 - `GET /api/v1/chat/sessions`
+- `POST /api/v1/brief/generate`
+- `POST /api/v1/evals/benchmark`
 
 ## Quality gates
 
-Backend checks:
+Backend:
 
 ```bash
 source .venv/bin/activate
@@ -148,7 +157,7 @@ mypy apps/api/src packages/agent/src packages/connectors/src packages/evals/src
 pytest -q
 ```
 
-Frontend checks:
+Frontend:
 
 ```bash
 cd apps/web
@@ -157,11 +166,11 @@ npm run test -- --run
 npm run build
 ```
 
-## GitHub Pages frontend deploy
+## GitHub Pages deploy
 
-The frontend deploys via `.github/workflows/deploy-pages.yml`.
+Frontend deploy workflow: `.github/workflows/deploy-pages.yml`
 
-Expected URL format:
+Expected URL:
 
 ```text
 https://arnav-purushotam-cuboulder.github.io/llm-project-biof/
@@ -169,6 +178,7 @@ https://arnav-purushotam-cuboulder.github.io/llm-project-biof/
 
 ## Resume-ready impact bullets
 
-- Built a full-stack biomedical AI agent with hybrid RAG and graph reasoning across SQL, vector, and knowledge graph stores.
-- Shipped citation-backed natural-language querying workflow that reduced manual evidence synthesis by ~30 minutes per complex request.
-- Productionized the system with observability, background workers, integration tests, frontend test coverage, and CI/CD automation.
+- Engineered a full-stack biomedical AI platform with hybrid retrieval + graph reasoning across SQL, vector, and knowledge-graph stores.
+- Built an executive briefing pipeline that auto-generates stakeholder-ready markdown reports with linked evidence, confidence, and time-saved estimates.
+- Implemented benchmark-driven quality scoring (recall, faithfulness, citation density, latency, grade) and surfaced it in a live frontend scoreboard.
+- Shipped with production quality gates: typed services, integration tests, frontend unit tests, CI workflows, and public GitHub Pages demo.
