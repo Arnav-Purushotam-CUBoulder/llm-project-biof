@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BioF Architecture</title>
+    <style>
+      :root {
+        --bg: #f0f6ef;
+        --ink: #1f2f1f;
+        --muted: #586654;
+        --a: #1f845a;
+        --b: #14553a;
+        --c: #f18b47;
+        --panel: rgba(255, 255, 255, 0.88);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "IBM Plex Sans", Arial, sans-serif;
+        background: radial-gradient(circle at 7% 10%, rgba(31, 132, 90, 0.2), transparent 33%),
+          radial-gradient(circle at 89% 0%, rgba(241, 139, 71, 0.2), transparent 35%),
+          linear-gradient(160deg, #f0f6ef, #ecf1fb);
+        color: var(--ink);
+      }
+      .wrap {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 34px;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 8px 0 0;
+        color: var(--muted);
+      }
+      .board {
+        margin-top: 18px;
+        border: 1px solid rgba(31, 47, 31, 0.08);
+        border-radius: 24px;
+        background: var(--panel);
+        box-shadow: 0 20px 60px rgba(18, 29, 19, 0.09);
+        padding: 24px;
+      }
+      svg {
+        width: 100%;
+        height: auto;
+      }
+      .node {
+        fill: white;
+        stroke: rgba(31, 47, 31, 0.2);
+        stroke-width: 2;
+        rx: 14;
+      }
+      .node-core {
+        fill: rgba(31, 132, 90, 0.1);
+        stroke: var(--a);
+      }
+      .node-data {
+        fill: rgba(241, 139, 71, 0.12);
+        stroke: var(--c);
+      }
+      .label {
+        font-size: 16px;
+        font-weight: 650;
+        fill: var(--ink);
+      }
+      .sub {
+        font-size: 12px;
+        fill: var(--muted);
+      }
+      .edge {
+        stroke: rgba(31, 47, 31, 0.52);
+        stroke-width: 2;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>BioF Research OS Architecture</h1>
+      <p>Multi-source ingestion, hybrid retrieval, graph reasoning, executive brief generation, and benchmark scoring.</p>
+      <div class="board">
+        <svg viewBox="0 0 1280 760" role="img" aria-label="BioF architecture diagram">
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L0,6 L8,3 z" fill="rgba(31, 47, 31, 0.62)" />
+            </marker>
+          </defs>
+
+          <rect class="node" x="40" y="40" width="210" height="82" />
+          <text class="label" x="58" y="76">Frontend Cockpit</text>
+          <text class="sub" x="58" y="98">Next.js + React</text>
+
+          <rect class="node node-core" x="320" y="40" width="230" height="82" />
+          <text class="label" x="338" y="76">FastAPI Gateway</text>
+          <text class="sub" x="338" y="98">REST + SSE + Auth</text>
+
+          <rect class="node node-core" x="620" y="40" width="280" height="82" />
+          <text class="label" x="638" y="76">Agent Orchestrator</text>
+          <text class="sub" x="638" y="98">Auto / Retrieval / Graph / Blended</text>
+
+          <rect class="node" x="960" y="40" width="260" height="82" />
+          <text class="label" x="978" y="76">Research Brief Studio</text>
+          <text class="sub" x="978" y="98">Executive summaries + markdown</text>
+
+          <rect class="node" x="960" y="170" width="260" height="82" />
+          <text class="label" x="978" y="206">Benchmark Engine</text>
+          <text class="sub" x="978" y="228">Recall + faithfulness + grade</text>
+
+          <rect class="node node-data" x="610" y="310" width="220" height="86" />
+          <text class="label" x="628" y="346">PostgreSQL</text>
+          <text class="sub" x="628" y="368">Documents, chunks, sessions, logs</text>
+
+          <rect class="node node-data" x="870" y="310" width="170" height="86" />
+          <text class="label" x="888" y="346">Qdrant</text>
+          <text class="sub" x="888" y="368">Vector index</text>
+
+          <rect class="node node-data" x="1060" y="310" width="160" height="86" />
+          <text class="label" x="1078" y="346">Neo4j</text>
+          <text class="sub" x="1078" y="368">Graph entities</text>
+
+          <rect class="node" x="320" y="310" width="240" height="86" />
+          <text class="label" x="338" y="346">Ingestion Pipeline</text>
+          <text class="sub" x="338" y="368">PDF/DOCX/Web/CSV chunking</text>
+
+          <rect class="node" x="40" y="310" width="230" height="86" />
+          <text class="label" x="58" y="346">Celery + Redis</text>
+          <text class="sub" x="58" y="368">Async indexing jobs</text>
+
+          <rect class="node" x="40" y="500" width="320" height="100" />
+          <text class="label" x="58" y="538">Observability + CI Gates</text>
+          <text class="sub" x="58" y="560">Prometheus, OpenTelemetry, Ruff, Mypy, Pytest, Vitest</text>
+
+          <rect class="node" x="420" y="500" width="420" height="100" />
+          <text class="label" x="438" y="538">GitHub Presence</text>
+          <text class="sub" x="438" y="560">Pages deploy + screenshots + architecture docs + recruiter-ready README</text>
+
+          <line class="edge" x1="252" y1="82" x2="320" y2="82" />
+          <line class="edge" x1="552" y1="82" x2="620" y2="82" />
+          <line class="edge" x1="900" y1="82" x2="960" y2="82" />
+          <line class="edge" x1="900" y1="90" x2="960" y2="211" />
+
+          <line class="edge" x1="760" y1="122" x2="720" y2="310" />
+          <line class="edge" x1="780" y1="122" x2="930" y2="310" />
+          <line class="edge" x1="805" y1="122" x2="1140" y2="310" />
+
+          <line class="edge" x1="420" y1="122" x2="430" y2="310" />
+          <line class="edge" x1="270" y1="353" x2="320" y2="353" />
+          <line class="edge" x1="560" y1="353" x2="610" y2="353" />
+          <line class="edge" x1="560" y1="342" x2="870" y2="342" />
+          <line class="edge" x1="560" y1="331" x2="1060" y2="331" />
+
+          <line class="edge" x1="200" y1="398" x2="200" y2="500" />
+          <line class="edge" x1="780" y1="396" x2="620" y2="500" />
+          <line class="edge" x1="1140" y1="396" x2="730" y2="500" />
+        </svg>
+      </div>
+    </div>
+  </body>
+</html>
