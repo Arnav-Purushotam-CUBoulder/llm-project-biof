@@ -2,6 +2,8 @@
 
 BioF is a production-style biomedical AI research platform that turns complex natural-language questions into **citation-backed answers**, **executive research briefs**, and **live benchmark scorecards**.
 
+Repository: https://github.com/Arnav-Purushotam-CUBoulder/llm-project-biof
+
 ## Recruiter fast-read
 
 - Built a full-stack AI system (FastAPI + Next.js) with hybrid RAG, graph reasoning, streaming responses, and benchmark-grade observability.
