@@ -1,5 +1,7 @@
 # System Architecture
 
+![BioF architecture overview](../assets/architecture-overview.png)
+
 ## High-level components
 
 ```mermaid

@@ -13,15 +13,23 @@ BioF is a production-style biomedical AI research platform that turns complex na
 
 Researchers can spend 20-40 minutes collecting and organizing evidence for one high-complexity question. BioF compresses that workflow into a single interface with auditable evidence traces and reusable summaries.
 
-## Screenshots
+## Visual Walkthrough
 
-### Desktop workspace
+### 1. Full product showcase (desktop)
 
-![BioF desktop workspace](docs/assets/app-home-desktop.png)
+![BioF product showcase desktop](docs/assets/app-showcase-desktop.png)
 
-### Mobile workspace
+### 2. Mobile responsive interface
 
-![BioF mobile workspace](docs/assets/app-home-mobile.png)
+![BioF product showcase mobile](docs/assets/app-showcase-mobile.png)
+
+### 3. System architecture overview
+
+![BioF architecture overview](docs/assets/architecture-overview.png)
+
+### 4. Live API documentation
+
+![BioF API docs](docs/assets/api-docs.png)
 
 ## Standout capabilities
 
